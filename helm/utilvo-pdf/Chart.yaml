@@ -1,0 +1,19 @@
+apiVersion: v2
+name: utilvo-pdf
+description: Air-gapped client-side PDF toolkit, forensic privacy auditor, and PDF/UA inspector enforcing CSP connect-src 'none' and IETF Client-Only-Processing.
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+home: https://utilvo.com/pdf-tools
+sources:
+  - https://github.com/utilvo/utilvo-pdf
+keywords:
+  - pdf
+  - privacy
+  - webassembly
+  - self-hosted
+  - pdf-ua
+maintainers:
+  - name: Islam Ayoub
+    email: info@utilvo.com
+    url: https://utilvo.com

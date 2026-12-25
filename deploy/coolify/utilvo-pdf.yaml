@@ -1,0 +1,19 @@
+# documentation: https://utilvo.com/research/browser-vs-server-pdf-audit
+# slogan: Air-gapped client-side PDF toolkit, forensic privacy auditor & PDF/UA inspector enforcing CSP connect-src 'none'.
+# category: productivity
+# tags: pdf,privacy,self-hosted,webassembly,pdf-ua,document,security
+# logo: svgs/utilvo-pdf.svg
+# port: 8080
+
+services:
+  utilvo-pdf:
+    image: ghcr.io/utilvo/utilvo-pdf:latest
+    environment:
+      - SERVICE_URL_UTILVO_PDF_8080
+      - DISABLE_IPV6=${DISABLE_IPV6:-false}
+      - DISABLE_INDEXING=${DISABLE_INDEXING:-false}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3

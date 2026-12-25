@@ -1,0 +1,53 @@
+{
+  "version": "v1.0.0",
+  "entity": {
+    "type": "individual",
+    "role": "maintainer",
+    "name": "Islam Ayoub (Utilvo)",
+    "email": "info@utilvo.com",
+    "phone": "",
+    "description": "Independent software engineer maintaining open-source client-side document processing, PDF/UA accessibility inspection, and zero-upload browser security specifications (IETF draft-ayoub-http-client-only-processing).",
+    "webpageUrl": {
+      "url": "https://utilvo.com",
+      "wellKnown": "https://utilvo.com/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "utilvo-pdf",
+      "name": "Utilvo Local PDF",
+      "description": "Air-gapped, zero-upload self-hosted PDF toolkit, forensic privacy auditor, and PDF/UA accessibility inspector enforcing CSP connect-src 'none' and IETF Client-Only-Processing.",
+      "webpageUrl": {
+        "url": "https://utilvo.com/pdf-tools",
+        "wellKnown": "https://utilvo.com/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/utilvo/utilvo-pdf"
+      },
+      "licenses": ["spdx:AGPL-3.0-only"],
+      "tags": ["pdf", "privacy", "self-hosted", "webassembly", "docker", "security", "pdf-ua", "accessibility"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/utilvo",
+        "description": "Support open-source maintenance and multi-arch container builds."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "community-maintenance",
+        "status": "active",
+        "name": "Community Maintenance & Security Audits",
+        "description": "Funds ongoing PDF/UA compliance rules, air-gapped WebAssembly engine updates, and container security maintenance.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": ["github-sponsors"]
+      }
+    ]
+  }
+}

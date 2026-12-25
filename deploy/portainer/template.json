@@ -1,0 +1,25 @@
+{
+  "type": 1,
+  "title": "Utilvo Local PDF",
+  "name": "utilvo-pdf",
+  "description": "Air-gapped client-side PDF toolkit, forensic privacy auditor, and PDF/UA inspector enforcing IETF Client-Only-Processing and CSP connect-src 'none'.",
+  "logo": "https://utilvo.com/brand-logo/utilvo-icon-black.png",
+  "image": "utilvo/utilvo-pdf:latest",
+  "categories": ["Productivity", "Security", "Tools"],
+  "platform": "linux",
+  "restart_policy": "unless-stopped",
+  "ports": ["8080:8080/tcp"],
+  "env": [
+    {
+      "name": "DISABLE_IPV6",
+      "label": "Disable IPv6",
+      "default": "false"
+    },
+    {
+      "name": "DISABLE_INDEXING",
+      "label": "Send X-Robots-Tag noindex",
+      "default": "false"
+    }
+  ],
+  "note": "Documentation & privacy audit methodology: https://utilvo.com/research/browser-vs-server-pdf-audit"
+}

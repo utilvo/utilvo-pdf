@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>utilvo-pdf</Name>
+  <Repository>utilvo/utilvo-pdf:latest</Repository>
+  <Registry>https://hub.docker.com/r/utilvo/utilvo-pdf/</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/utilvo/utilvo-pdf/issues</Support>
+  <Project>https://utilvo.com/pdf-tools</Project>
+  <Overview>Utilvo Local PDF is an air-gapped, zero-upload self-hosted PDF toolkit, forensic privacy auditor, and PDF/UA accessibility inspector. Every PDF operation executes strictly inside browser memory while Nginx enforces Client-Only-Processing: 1 and CSP connect-src 'none'.</Overview>
+  <Category>Productivity: Tools: Security:</Category>
+  <WebUI>http://[IP]:[PORT:8080]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/utilvo/utilvo-pdf/main/deploy/unraid/utilvo-pdf.xml</TemplateURL>
+  <Icon>https://utilvo.com/brand-logo/utilvo-icon-black.png</Icon>
+  <Config Name="Web UI Port" Target="8080" Default="8080" Mode="tcp" Description="HTTP port for the Utilvo Local PDF web interface" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Disable IPv6" Target="DISABLE_IPV6" Default="false" Mode="" Description="Set to true on IPv4-only hosts" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Disable Search Indexing" Target="DISABLE_INDEXING" Default="false" Mode="" Description="Set to true to emit X-Robots-Tag: noindex, nofollow" Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+</Container>

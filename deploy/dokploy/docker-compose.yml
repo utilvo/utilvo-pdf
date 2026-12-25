@@ -1,0 +1,12 @@
+services:
+  utilvo-pdf:
+    image: ghcr.io/utilvo/utilvo-pdf:latest
+    restart: unless-stopped
+    environment:
+      - DISABLE_IPV6=${DISABLE_IPV6}
+      - DISABLE_INDEXING=${DISABLE_INDEXING}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
