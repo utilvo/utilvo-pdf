@@ -351,3 +351,59 @@ body {
   font-weight: 600;
 }
 .footer a:hover { color: var(--accent); text-decoration: underline; }
+
+.redact-stage {
+  position: relative;
+  display: inline-block;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+  max-width: 100%;
+}
+
+.redact-box {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid #ef4444;
+  pointer-events: none;
+}
+
+.diff-card {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-alt);
+}
+
+.diff-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .diff-grid { grid-template-columns: 1fr; }
+}
+
+.diff-del {
+  background: var(--danger-bg);
+  color: var(--danger);
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  margin-bottom: 3px;
+}
+
+.diff-add {
+  background: var(--ok-bg);
+  color: var(--ok);
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  margin-bottom: 3px;
+}

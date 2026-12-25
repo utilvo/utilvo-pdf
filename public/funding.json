@@ -6,7 +6,7 @@
     "name": "Islam Ayoub (Utilvo)",
     "email": "info@utilvo.com",
     "phone": "",
-    "description": "Independent software engineer maintaining open-source client-side document processing, PDF/UA accessibility inspection, and zero-upload browser security specifications (IETF draft-ayoub-http-client-only-processing).",
+    "description": "Independent software engineer maintaining MIT-licensed client-side document processing, PDF/UA accessibility inspection, and zero-upload browser security specifications (IETF draft-ayoub-http-client-only-processing).",
     "webpageUrl": {
       "url": "https://utilvo.com",
       "wellKnown": "https://utilvo.com/.well-known/funding-manifest-urls"
@@ -16,7 +16,7 @@
     {
       "guid": "utilvo-pdf",
       "name": "Utilvo Local PDF",
-      "description": "Air-gapped, zero-upload self-hosted PDF toolkit, forensic privacy auditor, and PDF/UA accessibility inspector enforcing CSP connect-src 'none' and IETF Client-Only-Processing.",
+      "description": "MIT-licensed, air-gapped self-hosted PDF toolkit, true pixel-burn redactor, visual PDF diff, PDF-to-Markdown (RAG), forensic privacy auditor & PDF/UA inspector enforcing CSP connect-src 'none' and IETF Client-Only-Processing.",
       "webpageUrl": {
         "url": "https://utilvo.com/pdf-tools",
         "wellKnown": "https://utilvo.com/.well-known/funding-manifest-urls"
@@ -24,8 +24,8 @@
       "repositoryUrl": {
         "url": "https://github.com/utilvo/utilvo-pdf"
       },
-      "licenses": ["spdx:AGPL-3.0-only"],
-      "tags": ["pdf", "privacy", "self-hosted", "webassembly", "docker", "security", "pdf-ua", "accessibility"]
+      "licenses": ["spdx:MIT"],
+      "tags": ["pdf", "privacy", "self-hosted", "webassembly", "docker", "security", "pdf-ua", "redaction", "markdown"]
     }
   ],
   "funding": {

@@ -21,7 +21,7 @@ LABEL org.opencontainers.image.title="Utilvo Local PDF" \
       org.opencontainers.image.url="https://utilvo.com/pdf-tools" \
       org.opencontainers.image.source="https://github.com/utilvo/utilvo-pdf" \
       org.opencontainers.image.documentation="https://utilvo.com/research/browser-vs-server-pdf-audit" \
-      org.opencontainers.image.licenses="AGPL-3.0-only" \
+      org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.vendor="Utilvo"
 
 USER root

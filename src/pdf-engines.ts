@@ -70,7 +70,7 @@ export function downloadPdfBytes(bytes: Uint8Array, filename: string): void {
 export async function auditPdfPrivacy(file: File): Promise<PrivacyAuditReport> {
   const buf = new Uint8Array(await file.arrayBuffer());
   const raw = decodeLatin1(buf);
-  const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
+  const doc = await PDFDocument.load(buf, { ignoreEncryption: true, updateMetadata: false });
 
   const eofRevisions = (raw.match(/%%EOF/g) || []).length;
   const hasJs = /\/JavaScript\b|\/JS\b/.test(raw);
@@ -223,7 +223,7 @@ export async function auditPdfPrivacy(file: File): Promise<PrivacyAuditReport> {
 export async function auditPdfUa(file: File): Promise<PdfUaReport> {
   const buf = new Uint8Array(await file.arrayBuffer());
   const raw = decodeLatin1(buf);
-  const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
+  const doc = await PDFDocument.load(buf, { ignoreEncryption: true, updateMetadata: false });
 
   const hasStructTree = /\/StructTreeRoot\b/.test(raw);
   const hasMarked = /\/Marked\s+true\b/.test(raw);
@@ -305,19 +305,13 @@ export async function sanitizePdf(file: File, flattenForms = true): Promise<Uint
     }
   }
 
-  // Copy pages into a brand-new PDFDocument to purge incremental %%EOF history, XMP metadata, and orphan objects
-  const cleanDoc = await PDFDocument.create();
+  // Copy pages into a brand-new PDFDocument with updateMetadata:false to purge %%EOF history, XMP, and /Info fingerprints
+  const cleanDoc = await PDFDocument.create({ updateMetadata: false });
   const pages = await cleanDoc.copyPages(srcDoc, srcDoc.getPageIndices());
   pages.forEach((p) => cleanDoc.addPage(p));
+  delete cleanDoc.context.trailerInfo.Info;
 
-  cleanDoc.setTitle('');
-  cleanDoc.setAuthor('');
-  cleanDoc.setSubject('');
-  cleanDoc.setCreator('');
-  cleanDoc.setProducer('');
-  cleanDoc.setKeywords([]);
-
-  return cleanDoc.save({ useObjectStreams: true });
+  return cleanDoc.save({ useObjectStreams: true, updateFieldAppearances: false });
 }
 
 export async function mergePdfs(files: File[]): Promise<Uint8Array> {
@@ -336,9 +330,16 @@ export function parsePageRange(spec: string, totalPages: number): number[] {
   for (const part of spec.split(',').map((s) => s.trim()).filter(Boolean)) {
     if (part.includes('-')) {
       const [aStr, bStr] = part.split('-');
-      const a = Math.max(1, parseInt(aStr, 10) || 1);
-      const b = Math.min(totalPages, parseInt(bStr, 10) || totalPages);
-      for (let p = Math.min(a, b); p <= Math.max(a, b); p++) out.add(p - 1);
+      const rawA = parseInt(aStr, 10);
+      const rawB = parseInt(bStr, 10);
+      if (Number.isNaN(rawA) && Number.isNaN(rawB)) continue;
+      const start = Number.isNaN(rawA) ? 1 : rawA;
+      const end = Number.isNaN(rawB) ? totalPages : rawB;
+      const lo = Math.max(1, Math.min(start, end));
+      const hi = Math.min(totalPages, Math.max(start, end));
+      if (lo <= hi) {
+        for (let p = lo; p <= hi; p++) out.add(p - 1);
+      }
     } else {
       const p = parseInt(part, 10);
       if (p >= 1 && p <= totalPages) out.add(p - 1);

@@ -1,13 +1,14 @@
 {
   "name": "utilvo-pdf",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Air-gapped, zero-upload self-hosted PDF toolkit, forensic privacy auditor, and PDF/UA inspector enforcing IETF Client-Only-Processing & CSP connect-src 'none'.",
+  "description": "MIT-licensed, air-gapped self-hosted PDF toolkit, true pixel-burn redactor, visual PDF diff, PDF-to-Markdown (RAG), forensic privacy auditor & PDF/UA inspector enforcing IETF Client-Only-Processing & CSP connect-src 'none'.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview --port 8080"
+    "preview": "vite preview --port 8080",
+    "test": "vitest run"
   },
   "dependencies": {
     "jszip": "^3.10.1",
@@ -16,6 +17,7 @@
   },
   "devDependencies": {
     "typescript": "^5.7.2",
-    "vite": "^6.1.0"
+    "vite": "^6.1.0",
+    "vitest": "^3.0.5"
   }
 }

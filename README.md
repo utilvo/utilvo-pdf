@@ -1,43 +1,40 @@
-# Utilvo Local PDF
+# Utilvo Local PDF (v2.0 — MIT License)
 
-An air-gapped, zero-upload self-hosted PDF toolkit, forensic privacy auditor, and ISO 14289-1 (PDF/UA) inspector. Every document operation executes strictly inside browser memory while the container's Nginx configuration enforces `Content-Security-Policy: connect-src 'none'` and the IETF `Client-Only-Processing: 1` response header ([`draft-ayoub-http-client-only-processing`](https://datatracker.ietf.org/doc/draft-ayoub-http-client-only-processing/)).
+An **MIT-licensed**, air-gapped, zero-upload self-hosted PDF toolkit, **true pixel-burn redactor**, **visual/text PDF diff engine**, **LLM/RAG PDF-to-Markdown extractor**, **forensic privacy auditor**, and **ISO 14289-1 (PDF/UA) accessibility inspector**.
 
-- **Web Suite & Technical Docs:** [utilvo.com/pdf-tools](https://utilvo.com/pdf-tools)
+Every document operation executes strictly inside browser memory while the container's Nginx configuration enforces `Content-Security-Policy: connect-src 'none'` and the IETF `Client-Only-Processing: 1` response header ([`draft-ayoub-http-client-only-processing`](https://datatracker.ietf.org/doc/draft-ayoub-http-client-only-processing/)).
+
+- **Web Suite & Documentation:** [utilvo.com/pdf-tools](https://utilvo.com/pdf-tools)
 - **Browser vs. Server Privacy Audit Methodology:** [utilvo.com/research/browser-vs-server-pdf-audit](https://utilvo.com/research/browser-vs-server-pdf-audit)
-- **Container Images:** `utilvo/utilvo-pdf:latest` (Docker Hub) & `ghcr.io/utilvo/utilvo-pdf:latest` (GHCR)
+- **Multi-Arch Container Images (`linux/amd64`, `linux/arm64`):** `ghcr.io/utilvo/utilvo-pdf:latest` & `utilvo/utilvo-pdf:latest`
 
 ---
 
-## Why Utilvo Local PDF?
+## Architecture Comparison
 
-Most browser PDF tools claim "no uploads" in marketing text without enforcing it at the HTTP security boundary. Utilvo Local PDF ships with:
-
-1. **Verifiable Zero-Upload Isolation:** Nginx sends `Client-Only-Processing: 1`, `Content-Security-Policy: connect-src 'none'; form-action 'none'; object-src 'none'`, `COOP: same-origin`, and `COEP: require-corp`. An interactive **Zero-Upload Self-Test** inside the UI attempts a live outbound `fetch()` probe so auditors can verify network isolation directly in DevTools.
-2. **Forensic PDF Privacy Auditor & Deep Sanitizer:** Scans raw PDF object streams for `/JavaScript`, `/JS`, `/OpenAction`, `/Launch`, stacked incremental `%%EOF` revisions (unredacted history), XMP/Info metadata leaks, embedded `/Filespec` attachments, and external `/URI` links — plus 1-click full-rebuild sanitization.
-3. **ISO 14289-1 (PDF/UA) Quick Inspector:** Checks `/StructTreeRoot`, `/MarkInfo /Marked true`, `/Lang`, `/DisplayDocTitle`, `/Outlines`, and embedded `/FontFile*` streams for EU EAA / ADA Title II document accessibility readiness.
-4. **Hardened Non-Root Air-Gapped Container:** Built on `nginxinc/nginx-unprivileged:1.27-alpine` (UID `101`), compatible with `read_only: true` and `cap_drop: [ALL]`, zero external fonts or CDN calls, multi-arch (`linux/amd64` + `linux/arm64`).
-
----
-
-## Quick Comparison (Self-Hosted PDF Architectures)
-
-| Capability | Utilvo Local PDF | BentoPDF (`simple`) | Stirling-PDF |
+| Capability | Utilvo Local PDF v2.0 | BentoPDF (`simple`) | Stirling-PDF |
 | :--- | :--- | :--- | :--- |
-| **Execution Model** | 100% Client-Side (Browser Memory) | 100% Client-Side (Browser Memory) | Server-Side (Java / LibreOffice) |
-| **Enforced `CSP: connect-src 'none'`** | Yes (Nginx + live UI self-test) | No | N/A (uploads to server) |
-| **`Client-Only-Processing: 1` Header** | Yes (IETF draft compliant) | No | No |
-| **Forensic Privacy & `%%EOF` Auditor** | Built-in + 1-click Deep Sanitizer | No | Partial (metadata strip) |
-| **ISO 14289-1 (PDF/UA) Inspector** | Built-in | No | No |
-| **Container Runtime** | Non-root Alpine Nginx (`read_only`) | Alpine Nginx | JVM + LibreOffice (~1 GB+) |
-| **Air-Gapped Offline Support** | 100% (0 external requests) | Yes | Yes |
+| **License** | **MIT (100% Permissive, No Dual-License)** | AGPL-3.0 / Commercial | MIT / Enterprise tiers |
+| **Execution Model** | 100% Browser Memory (Zero Uploads) | Browser Memory | Server-Side (Java / LibreOffice) |
+| **Enforced `CSP: connect-src 'none'`** | **Yes (Nginx + Live UI Self-Test)** | No | N/A |
+| **`Client-Only-Processing: 1` Header** | **Yes (IETF Draft)** | No | No |
+| **True Pixel-Burn Redaction + Verification** | **Built-in (verifies 0 chars remain)** | No | Server-side |
+| **Visual Pixel & Text PDF Diff** | **Built-in** | No | No |
+| **PDF-to-Markdown (LLM / RAG + Tokens)** | **Built-in** | No | Basic |
+| **Forensic Privacy & `%%EOF` Auditor** | **Built-in + JSON Export + Sanitizer** | No | Metadata strip only |
+| **ISO 14289-1 (PDF/UA) Inspector** | **Built-in + JSON Export** | No | No |
+| **Legal Bates Numbering & E-Sign** | **Built-in + PKCS#7 Inspector** | Partial | Yes |
+| **Container Footprint & Hardening** | **~20 MB Non-Root Alpine Nginx (`read_only`)** | Alpine Nginx | JVM + LibreOffice (~1 GB+) |
+| **UI Languages** | EN, AR (RTL), FR, DE, ES | Multi-lang | Multi-lang |
 
 ---
 
-## Included Tools
+## 18 Included Client-Side Tools
 
-- **Privacy & Compliance:** Forensic PDF Privacy Auditor · ISO 14289-1 (PDF/UA) Inspector · Deep Metadata & History Sanitizer · Live Zero-Upload CSP Self-Test
-- **Core PDF Operations:** Merge PDFs · Split / Extract Page Ranges & Burst to ZIP · Rotate & Delete Pages · Compress & Optimize (Lossless Object Streams or Raster DPI/JPEG) · Text Watermarks (Diagonal or Tiled) · Page Numbering
-- **Convert & Extract:** Images (PNG/JPG/WebP) to PDF · PDF to PNG/JPG (1x–3x DPI + ZIP) · Plain-Text Extraction
+- **Privacy, Forensics & Compliance:** Forensic PDF Privacy Auditor (JSON export) · ISO 14289-1 (PDF/UA) Accessibility Check · Deep Metadata & `%%EOF` Sanitizer · Live Zero-Upload CSP Self-Test
+- **Redaction, Diff & AI / Legal:** True Pixel-Burn Visual PDF Redactor · Side-by-Side Visual & Text PDF Diff · PDF-to-Markdown (YAML Frontmatter + Token Estimator) · Legal Bates Numbering · E-Sign Pad & PKCS#7 Digital Signature Inspector
+- **Core PDF Operations:** Merge PDFs · Split / Extract Ranges & Burst to ZIP · Visual Thumbnail Page Organizer (Reorder / Rotate / Delete) · Target-KB, Lossless & Raster Compression · Diagonal / Tiled Watermarks · Page Numbering
+- **Convert & Extract:** Images (PNG/JPG/WebP) to PDF · PDF to PNG/JPG (1x–3x + ZIP) · Plain-Text Extractor
 
 ---
 
@@ -53,31 +50,16 @@ docker run -d \
   --tmpfs /tmp:rw,noexec,nosuid,size=16m \
   --tmpfs /var/cache/nginx:rw,noexec,nosuid,size=16m \
   -p 8080:8080 \
-  utilvo/utilvo-pdf:latest
+  ghcr.io/utilvo/utilvo-pdf:latest
 ```
 
-Or with Docker Compose:
-
-```bash
-docker compose up -d
-```
-
-Open `http://localhost:8080` and verify headers with:
+Verify enforced zero-upload headers immediately:
 
 ```bash
 curl -I http://localhost:8080
 ```
 
-### Environment Variables
-
-| Variable | Default | Description |
-| :--- | :--- | :--- |
-| `DISABLE_IPV6` | `false` | Set to `true` on IPv4-only hosts without IPv6 kernel support |
-| `DISABLE_INDEXING` | `false` | Set to `true` to add `X-Robots-Tag: noindex, nofollow` on internal deployments |
-
----
-
-## Deployment Templates Included
+### Deployment Templates Included
 
 - **Coolify:** [`deploy/coolify/utilvo-pdf.yaml`](deploy/coolify/utilvo-pdf.yaml)
 - **Dokploy:** [`deploy/dokploy/`](deploy/dokploy/)
@@ -88,6 +70,15 @@ curl -I http://localhost:8080
 
 ---
 
+## Development & Automated Tests
+
+```bash
+npm install
+cp node_modules/pdfjs-dist/build/pdf.worker.min.mjs public/pdf.worker.min.mjs
+npm test
+npm run build
+```
+
 ## License
 
-GNU Affero General Public License v3.0 ([`LICENSE`](LICENSE)).
+MIT License ([`LICENSE`](LICENSE)).
